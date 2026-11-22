@@ -47,3 +47,8 @@ _Migrated from: maven-build-without-system-mvn-intellij-bundled_
 **Symptom**: window opens black; stderr: `Failed to create OpenGL context: No available configurations for the given pixel format`, then `FL_IS_COMPOSITOR(self)` assertion spam.
 **Cause**: Flutter GTK embedder can't get an EGL config on native Wayland.
 **Fix**: run with `GDK_BACKEND=x11` (XWayland). `LIBGL_ALWAYS_SOFTWARE=1` alone does NOT fix it. Persisted via `~/.local/share/applications/localsend.desktop` (`Exec=env GDK_BACKEND=x11 localsend`); from a terminal use `GDK_BACKEND=x11 localsend`.
+
+## Gradle 9.1 build fails under system JDK 27 ("Unsupported class file major version 71")
+**Symptom**: `./gradlew ...` fails with `BUG! exception in phase 'semantic analysis' in source unit '_BuildScript_' Unsupported class file major version 71` — often only right after editing a `build.gradle` (cached compiled scripts hide it until then).
+**Cause**: the default `java` is OpenJDK 27 (class version 71); Gradle 9.1's Groovy can't compile build scripts on it.
+**Fix**: run Gradle on JDK 21: `JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew ...` (a new daemon starts for that JDK).

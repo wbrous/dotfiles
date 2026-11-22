@@ -10,5 +10,5 @@ Runbooks for Linux desktops and servers: phones/media, networking, power, system
 - [vps.md](vps.md) - blank Ubuntu VPS provisioning, fork subfolder sync, SSH recovery
 - [usb-and-flashing.md](usb-and-flashing.md) - Ventoy USB flashing on Arch
 - [documents-and-pdf.md](documents-and-pdf.md) - HEIC to ordered PDF, JS-rendered slide decks, legal PDF per-article diffs
-- [dev-tools.md](dev-tools.md) - Flutter SDK install without sudo, Maven via IntelliJ bundled copy
+- [dev-tools.md](dev-tools.md) - Flutter SDK install without sudo, Maven via IntelliJ bundled copy, Gradle on JDK 21 (not 27)
 - [rebrand-java-fork.md](rebrand-java-fork.md) - rebranding a forked Java/Gradle project while keeping the package
