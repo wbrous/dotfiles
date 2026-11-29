@@ -24,3 +24,9 @@ and point `~/.config/systemd/user/doubletake.service.d/plugin.conf` `ExecStart=`
 - the process must bind UDP 319/320: `sudo sysctl net.ipv4.ip_unprivileged_port_start=319`, persist with `echo net.ipv4.ip_unprivileged_port_start=319 | sudo tee /etc/sysctl.d/99-ptp.conf` (`setcap` on the binary is ignored under `/tmp` because it is `nosuid`, and is wiped on every rebuild).
 - ufw defaults to inbound DROP: `sudo ufw allow from 192.168.1.250` so the TV's PTP/media packets reach us.
 **Test without the screen**: `DOUBLETAKE_PTP_FOLLOW_DEVICES=68:FC:CA:A4:EA:8B doubletake -debug -test -no-audio -target 192.168.1.250 -device-id 68:FC:CA:A4:EA:8B` (stop the user service first); a moving ball on the TV means it works.
+
+## Live picture/EQ and pause/seek for file playback (local patch)
+Added to the local build (patch `~/.local/doubletake-queue.patch`, source `~/Projects/doubletake/src`):
+- `doubletake ctl video-adjust brightness=.. contrast=.. saturation=.. hue=.. gamma=..` (any subset; ranges -1..1, 0..2, 0..2, -1..1, 0.01..10) and `doubletake ctl eq G0..G9|reset` (dB, -24..12) change every running and future stream live. Implemented with named `videobalance`/`gamma` elements after `videorate` (8-bit NV12/I420 system-memory encoders only; VA-memory/Vulkan/10-bit paths are left untouched) and `equalizer-10bands` in the PCM chain; state lives in `internal/airplay/effects.go`.
+- `doubletake ctl pause|resume [ip]`, `seek MS [ip]`; `status` streams gain `position_ms`, `duration_ms`, `paused`, and top-level `video_adjust` / `eq_bands`. File playback is paced by `mediaPlaybackTimeline` (`media_transport.go`): pause/resume shift the running-time->local mapping, a seek rebases it *before* the flushing seek so new frames are not seen as late, and samples scheduled >10 s ahead (left over from before a seek) are dropped.
+- The bar widget plugin `wils.doubletake` drives all of it (Settings button in the popup, floating player window).
