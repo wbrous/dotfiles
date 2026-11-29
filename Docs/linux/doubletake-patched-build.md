@@ -39,3 +39,8 @@ Added to the local build (patch `~/.local/doubletake-queue.patch`, source `~/Pro
 ## Seek froze/blacked the picture, and no audio after a new session (Samsung)
 - **Seek**: sample stamps after a flushing seek are media positions (stream time, e.g. ~200 s), not running time from 0, so every post-seek picture/sample was dropped as "too far ahead". `mediaPlaybackTimeline.localPTS` now subtracts the seek position, stragglers before it are dropped, and video is held until the first IDR after a seek (`[SEEK]` lines with `-debug`).
 - **No audio at session start**: the TV resets its AirPlay volume to -144 dB when a session ends; the stock heuristics then treat that as "overly quiet" and start the next session at -27 dB (inaudible; min is -30). Not fixed in code yet; workaround: `doubletake ctl volume 192.168.1.250 -20` (or the TV remote) after connecting.
+
+## Silent audio after a seek (Samsung)
+**Symptom**: after scrubbing a file the picture resumes but there is no sound at any volume.
+**Cause**: the seek restarts the pipeline's own RTP counter; `audioRTPClock.mapFramePosition` re-anchored RTP right after the last sent frame and sent a "reset" TimeAnnounce, so RTP went *backwards* (mod 2^32 a ~97391 s jump) against a network clock that kept moving, and the TV discarded the audio as old.
+**Fix**: a forward gap (> 100 ms) in frame PTS now stays in the RTP timeline as silence and sends no reset (`audio_frame.go`). Check with `-debug`: successive `[AUDIO-SYNC]` lines must have dRTP/44100 == dNet/2^32 (network is Q32.32 seconds) across seeks, and no `reset source clock mapping` lines.
