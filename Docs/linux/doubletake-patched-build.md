@@ -15,3 +15,12 @@ and point `~/.config/systemd/user/doubletake.service.d/plugin.conf` `ExecStart=`
 ## Omarchy widget says daemon offline (`doubletake-ctl` not found)
 **Cause**: v0.7 ships no `doubletake-ctl`; the client is `doubletake ctl`. v0.6.0 patched binaries have no `ctl`, so keep the patched build on v0.7.0+.
 **Fix**: widget (`~/.config/omarchy/plugins/wils.doubletake/BarWidget.qml`) calls `doubletake ctl ...`.
+
+## Samsung TV (FamilyRoom, LS03B) resets mirroring: "PTP timing unavailable ... omitted timingPeerInfo.ClockID"
+**Symptom**: PIN pairing works, TV shows its AirPlay landing screen then drops; log has `[EVENT] channel failed: ... connection reset by peer`, then the NTP retry also fails. After repeated failures the TV stops answering port 7000 until power-cycled.
+**Cause**: the TV is itself the PTP grandmaster (ClockID = its MAC as EUI-64, `68:fc:ca:ff:fe:a4:ea:8b`) but never puts `ClockID` in the SETUP reply, and expects the sender to answer on UDP 319/320 and send `SETPEERS`. Stock doubletake binds nothing there.
+**Fix** (patch in `~/.local/doubletake-queue.patch`, applies on top of v0.7.0 `3c76832`; source in `~/Projects/doubletake/src`): new `passive` PTP follower (`receiverMasterPTP` in `ptp_clock.go`, `followObservedMaster` in `mirror.go`) sends `SETPEERS`, reads the TV's Announce/Sync/Follow_Up, and maps media time onto the TV's clock. Opt in per device in `~/.config/doubletake/plugin.env`: `DOUBLETAKE_PTP_FOLLOW_DEVICES="68:FC:CA:A4:EA:8B"` (comma-separated device IDs). Other receivers keep stock behavior.
+**Preconditions**:
+- the process must bind UDP 319/320: `sudo sysctl net.ipv4.ip_unprivileged_port_start=319`, persist with `echo net.ipv4.ip_unprivileged_port_start=319 | sudo tee /etc/sysctl.d/99-ptp.conf` (`setcap` on the binary is ignored under `/tmp` because it is `nosuid`, and is wiped on every rebuild).
+- ufw defaults to inbound DROP: `sudo ufw allow from 192.168.1.250` so the TV's PTP/media packets reach us.
+**Test without the screen**: `DOUBLETAKE_PTP_FOLLOW_DEVICES=68:FC:CA:A4:EA:8B doubletake -debug -test -no-audio -target 192.168.1.250 -device-id 68:FC:CA:A4:EA:8B` (stop the user service first); a moving ball on the TV means it works.
