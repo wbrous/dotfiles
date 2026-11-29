@@ -35,3 +35,7 @@ Added to the local build (patch `~/.local/doubletake-queue.patch`, source `~/Pro
 - Samsung answers `SET_PARAMETER volume` with HTTP 500 but applies it; the patch verifies with `GET_PARAMETER` and treats a matching level as success. Mute now reads the TV's live level first, so unmute restores it (the TV reports its volume, e.g. -18.9 dB).
 - Scrubbing a file dropped RTP packets in the flushing seek and ended the stream (`RTP video: sequence discontinuity`); the media-playback reader now skips the damaged frame (`resyncOnLoss`).
 - `DOUBLETAKE_PTP_FOLLOW_DEVICES` now lives in `~/.config/systemd/user/doubletake.service.d/ptp-follow.conf`, NOT `plugin.env`: the bar widget rewrites `plugin.env` on any setting change and silently dropped it (symptom: `PTP timing unavailable` again).
+
+## Seek froze/blacked the picture, and no audio after a new session (Samsung)
+- **Seek**: sample stamps after a flushing seek are media positions (stream time, e.g. ~200 s), not running time from 0, so every post-seek picture/sample was dropped as "too far ahead". `mediaPlaybackTimeline.localPTS` now subtracts the seek position, stragglers before it are dropped, and video is held until the first IDR after a seek (`[SEEK]` lines with `-debug`).
+- **No audio at session start**: the TV resets its AirPlay volume to -144 dB when a session ends; the stock heuristics then treat that as "overly quiet" and start the next session at -27 dB (inaudible; min is -30). Not fixed in code yet; workaround: `doubletake ctl volume 192.168.1.250 -20` (or the TV remote) after connecting.
