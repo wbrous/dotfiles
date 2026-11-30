@@ -105,3 +105,11 @@ statusLine:
       showStaged: true
       showUnstaged: true
       showUntracked: true
+temperature: 1
+topP: 0.1
+edit:
+  mode: hashline
+btw:
+  inject: false
+spelling:
+  autocomplete: smollm
