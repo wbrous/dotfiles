@@ -54,3 +54,13 @@ Never create global skills (`~/.omp/agent/managed-skills/`, `~/.omp/agent/skills
 **Before work:** `read` `~/Docs/README.md`, then the matching area `README.md` and doc for system-wide topics; check the repo's `.omp/skills/` for project ones.
 
 **What to write:** non-obvious facts only (root cause, the flag that fixed it, surprising path, required command order, a decision and its reason). Format `## <Problem>` with **Symptom**, **Cause**, **Fix** as applicable; keep exact commands, paths, flags, error strings; state preconditions. Skip generic knowledge and one-off events. Nothing reusable learned → write nothing.
+
+## Corrections and Clarifications
+
+When the user gets annoyed, corrects you, or clarifies what they meant, treat it as durable knowledge, not a one-off:
+
+1. Append a dated entry to the `clarifications.md` of the area the correction belongs to, never one global file, so later sessions read only the small file they need: `~/Docs/<area>/clarifications.md` for system-wide topics, `<repo>/.omp/skills/<skill-name>/clarifications.md` for repo-specific ones. Create it if missing and list it in that folder's `README.md` (or the skill's `SKILL.md`). Format: `## YYYY-MM-DD <short title>` then **Said** (what the user said/wanted), **Wrong** (what you did), **Rule** (the standing preference, one sentence), **Scope**. Keep entries terse.
+2. Also update the matching topic doc (`~/Docs/<area>/<topic>.md`) or the repo's `SKILL.md` if the rule changes how that topic works. Never global skills.
+3. Back up Docs changes per "Persisting Knowledge"; commit skill changes with the repo.
+
+**Before acting on a request in an area**, read only that area's `clarifications.md` if it exists. If the request contradicts an entry, cite it (date and title), stop, and ask which should win. Do not act on the new request until the user answers. Only after the user explicitly confirms the new direction may you add a new dated entry marking the old one superseded; never supersede or edit an entry on your own inference.
