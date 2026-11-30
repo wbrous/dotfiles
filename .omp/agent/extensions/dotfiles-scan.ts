@@ -40,7 +40,14 @@ const STANDARDS = [
     "'managed by'/'do not edit' blocks); backups (`*.bak*`, `*.old`).",
   "NOT dotfiles (verdict NO-AGENT): config, skills, hooks, or themes of any coding agent other than omp. " +
     "omp is the only agent in use. Shared skills in ~/.agents/skills are the exception: omp reads them.",
-  "NOT dotfiles (verdict NO-PROJECT): project source or archives (anything under ~/Projects); it belongs in its own repo.",
+  "NOT dotfiles (verdict NO-PROJECT): project source or archives (anything under ~/Projects) and pet projects " +
+    "(e.g. vykey); they belong in their own repo. System helpers are NOT projects: a tool built to support this " +
+    "machine (e.g. ~/.local/share/pride-wallpaper) is tracked, including its manifest and lockfile (Cargo.lock), " +
+    "but never its build output (target/, .venv/, compiled binaries, __pycache__). Plugin-manager lockfiles " +
+    "(lazy-lock.json) are output.",
+  "Omarchy extensions are tracked: hand-written pieces under ~/.config/omarchy (extensions/, plugins/wils.*, " +
+    "hooks/*.d scripts). Omarchy-shipped files (*.sample, setup-agent.hook, lock-designs/, defaults/) and " +
+    "third-party plugin checkouts with their own .git are not.",
   "NOT dotfiles (verdict NO-SECRET): tokens, auth, sessions, history, databases, sockets, caches.",
   "NOT at a live path (verdict NO-LIVE): runtime-critical files the push itself depends on (gpg config, " +
     "pinentry, signing hooks). Track a copy under ~/.local/share/<topic>/ plus an install script.",
@@ -84,12 +91,14 @@ function buildSurveyPrompt(focus: string): string {
       "`token|secret|password|api[_-]?key|auth[_-]?|credential|bearer|ghp_|glpat-|ctx7sk|figd_|AKIA`, " +
       "and to say how the file got there (hand-written vs written by a tool).",
     "",
-    "STEP 4 — commit the ADDs. Re-check each path against the STEP 2 tracked snapshot first (skip already-tracked). " +
+    "STEP 4 — ask, then commit. Re-check each path against the STEP 2 tracked snapshot first (skip already-tracked). " +
+      "Then put EVERY candidate (ADD, MAYBE, and the notable NOs) in front of the user in ONE `ask` form with " +
+      "your recommendation pre-checked, and stage NOTHING until they answer. Commit only what they approved. " +
       "The repo has ONE shared index: stage and commit strictly sequentially, one logical group at a time, " +
       "NEVER `add -A`, `add .`, or `commit -a`/`-am` (that is how theme output got swept into `update` commits). " +
       "Stage with   " + GIT + " add -- '<path>'   and commit with a message that says what the config does " +
       "(`Add hypr monitor layout`), never `update`. The gitleaks pre-commit hook runs on each commit; if it " +
-      "blocks an ADD you believe is a false positive, report it under MAYBE instead of forcing GIT_ALLOW_SECRETS=1.",
+      "blocks an approved path you believe is a false positive, report it under MAYBE instead of forcing GIT_ALLOW_SECRETS=1.",
     "  For each NO-GENERATED / NO-AGENT / NO-PROJECT path worth keeping out for good, append a rooted pattern to " +
       "~/.config/dotfiles/exclude (under the matching section) and commit that file.",
     "",
@@ -98,7 +107,7 @@ function buildSurveyPrompt(focus: string): string {
     "  MAYBE: <one line per path left uncommitted, with the reason>",
     "  EXCLUDED: <one line per pattern added to the exclude list, with the verdict>",
     "",
-    "Do not invent candidates or commit anything not verdict-ed ADD by a scout and verified untracked. " +
+    "Do not invent candidates or commit anything the user did not approve. " +
       "Do not rewrite history or push anything.",
   ].join("\n");
 }
@@ -107,7 +116,7 @@ export default function dotfilesScanExtension(pi: ExtensionAPI): void {
   pi.registerCommand("dotfiles-scan", {
     description:
       "Survey $HOME for untracked config/skills to add to the dotfiles repo: spawns parallel scout subagents, " +
-      "auto-commits the DEF ADDs, and reports MAYBE and NO lists.",
+      "asks you to approve every candidate, commits only what you approve, and reports MAYBE and NO lists.",
     getArgumentCompletions: (prefix) => {
       const p = prefix.trim().toLowerCase();
       return Object.entries(SCAN_SCOPES)

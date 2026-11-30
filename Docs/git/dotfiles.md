@@ -24,11 +24,15 @@ A dotfile is **config written on purpose** by the user or their agent. If a them
 | App-saved state | pulsemeeter/Omacom/tern/strata/OBS/Pinta settings, `last-changelog-version`, Emulator.conf | `NO-GENERATED` |
 | Installer output | native-messaging hosts, omarchy `*.sample`, `herdr-omp-agent-state.ts` ("managed by herdr"), mise config rewritten by `mise use` | `NO-GENERATED` |
 | Other coding agents | `.claude`, `.codex`, `.gemini`, `.cursor`, `.copilot`, `.grok`, `.cline`, `.pi`, `.config/opencode`, `.config/devin`, ... (omp is the only agent) | `NO-AGENT` |
-| Project source | anything under `~/Projects` | `NO-PROJECT` |
+| Project source | anything under `~/Projects`, and pet projects wherever they live (`vykey`). Not system helpers: see below | `NO-PROJECT` |
 | Secrets/sessions | tokens, auth, history, sqlite, caches | `NO-SECRET` |
 | Runtime-critical at a live path | gpg config, pinentry, signing hooks | `NO-LIVE` |
 
 Exception to "other agents": `~/.agents/skills/` is the shared skill dir omp itself reads; real skill dirs there stay tracked, symlinks into `/usr/share/omarchy` do not.
+
+**System helpers are tracked.** A tool you wrote or built to support this machine (the Pride wallpaper generator under `~/.local/share/pride-wallpaper/` and the hook that calls it) is config, not a project. Track its hand-written source, manifest, and lockfile (`Cargo.lock`, so a fresh machine rebuilds the same binary). Never track build output: `target/`, `.venv/`, compiled binaries, `__pycache__`. Lockfiles a plugin manager rewrites on its own (`lazy-lock.json`) stay excluded.
+
+**Omarchy extensions are tracked.** Hand-written pieces under `~/.config/omarchy/` (`extensions/`, own `plugins/wils.*`, `hooks/*.d/` scripts) are added. Omarchy-shipped `*.sample`, `setup-agent.hook`, `lock-designs/`, `defaults/`, and third-party plugin checkouts are not.
 
 **The exclude list** `~/.config/dotfiles/exclude` (tracked) encodes the table as rooted patterns. Enable once per clone (bare-repo config is not versioned):
 ```sh
@@ -88,7 +92,7 @@ _Migrated from: dotfiles-bare-repo-rebase-deletes-live-config_
 
 ## Survey: `/dotfiles-scan`
 
-`~/.omp/agent/extensions/dotfiles-scan.ts` (tracked) injects the survey procedure into the agent; scopes: `docs`, `config`, `local`, `home`. Order it enforces: (1) `dotfiles autoadd` + one descriptive Docs commit; (2) snapshot the tracked list, drop everything matched by the exclude list; (3) parallel read-only scouts, one line per path `<path> | ADD|MAYBE|NO-GENERATED|NO-AGENT|NO-PROJECT|NO-SECRET|NO-LIVE | reason`; (4) sequential commits of the `ADD`s; (5) report `COMMITTED` / `MAYBE` / `EXCLUDED`.
+`~/.omp/agent/extensions/dotfiles-scan.ts` (tracked) injects the survey procedure into the agent; scopes: `docs`, `config`, `local`, `home`. Order it enforces: (1) `dotfiles autoadd` + one descriptive Docs commit; (2) snapshot the tracked list, drop everything matched by the exclude list; (3) parallel read-only scouts, one line per path `<path> | ADD|MAYBE|NO-GENERATED|NO-AGENT|NO-PROJECT|NO-SECRET|NO-LIVE | reason`; (4) **put every candidate, `ADD` included, in front of the user (one `ask` form, recommendation pre-checked) and stage nothing until they answer**; (5) sequential commits of only the approved paths; (6) report `COMMITTED` / `MAYBE` / `EXCLUDED`.
 
 Mechanics that bite:
 - The bare repo has ONE shared index. NEVER run `add`+`commit` concurrently; one path (or one logical group) at a time, or one commit grabs both.
@@ -97,7 +101,7 @@ Mechanics that bite:
 - Re-check each `ADD` against `dotfiles ls-tree -r --name-only HEAD` before staging; scouts do not know what is already tracked.
 - Grep every candidate for `token|secret|password|api[_-]?key|auth[_-]?|credential|bearer|ghp_|glpat-|ctx7sk|figd_|AKIA` and one level into likely secret-bearing JSON (`mcpServers` blocks, `plugin_config`).
 
-Standing judgment calls on this machine (all `MAYBE`/`NO`, learned from earlier sweeps): third-party checkouts with their own `.git` (omafilee, qs-bitwarden, robzolkos plugins, Utils/omazen); Equicord `settings.json` is account-linked (only `settings/quickCss.css` is tracked); `cava` config has a third-party email in its header; evince print-settings names a home printer; `vykey` is a hand-written 993-line tool (ask before adding); 89 generated `.desktop` files and bin stubs; generated omarchy themes (pink, spectrum-os, aether, ame-quattro); lazy-lock.json and lockfiles; browser/Electron profiles; ssh, `private-keys-v1.d`, mitmproxy pems; `.omp` mcp/auth-broker/collab-hosts tokens and Context7 `ctx7sk-…` keys in any agent config.
+Standing judgment calls on this machine (all `MAYBE`/`NO`, learned from earlier sweeps): third-party checkouts with their own `.git` (omafilee, qs-bitwarden, robzolkos plugins, Utils/omazen); Equicord `settings.json` is account-linked (only `settings/quickCss.css` is tracked); `cava` config has a third-party email in its header; evince print-settings names a home printer; `vykey` is a pet project (`NO-PROJECT`, do not list it); 89 generated `.desktop` files and bin stubs; generated omarchy themes (pink, spectrum-os, aether, ame-quattro); plugin-manager lockfiles (`lazy-lock.json`); browser/Electron profiles; ssh, `private-keys-v1.d`, mitmproxy pems; `.omp` mcp/auth-broker/collab-hosts tokens and Context7 `ctx7sk-…` keys in any agent config.
 
 ## Pruned 2026-11-11
 
