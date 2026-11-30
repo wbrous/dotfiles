@@ -42,15 +42,3 @@ providers:
               input:
                 - text
               name: qwen3.8:27b
-    opencode-go:
-        baseUrl: http://127.0.0.1:8791/go/v1
-        headers:
-            User-Agent: opencode/1.19.0
-            x-opencode-client: desktop
-            x-opencode-request: '!python3 ~/.omp/agent/opencode-id.py msg'
-    opencode-zen:
-        baseUrl: http://127.0.0.1:8791/zen/v1
-        headers:
-            User-Agent: opencode/1.19.0
-            x-opencode-client: desktop
-            x-opencode-request: '!python3 ~/.omp/agent/opencode-id.py msg'
