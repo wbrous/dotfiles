@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "wils.doubletake",
+  "name": "Doubletake",
+  "version": "1.0.0",
+  "author": "wils",
+  "description": "Mirror your screen to AirPlay receivers through the doubletake daemon",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": { "displayName": "Doubletake", "description": "Mirror your screen to AirPlay receivers", "category": "Tools", "allowMultiple": false, "defaultSection": "right" }
+}
