@@ -1,0 +1,7 @@
+#!/bin/sh
+# Runs once when a mobilityprint:// link is opened (the website's Install button); exits immediately.
+if out=$("$HOME/.local/bin/mpprint" register "$1" 2>&1); then
+  notify-send "Mobility Print" "Link saved. Now run: ~/.local/share/mpprint/install.sh" 2>/dev/null
+else
+  notify-send -u critical "Mobility Print" "$out" 2>/dev/null
+fi

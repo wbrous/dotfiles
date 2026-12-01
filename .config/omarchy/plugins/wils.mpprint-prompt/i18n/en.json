@@ -1,0 +1,10 @@
+{
+  "title": "Sign in to print",
+  "subtitle": "%1 on %2",
+  "username": "Username or email",
+  "password": "Password",
+  "save": "Save to keyring",
+  "print": "Print",
+  "cancelJob": "Cancel job",
+  "queued": "%1 more waiting"
+}

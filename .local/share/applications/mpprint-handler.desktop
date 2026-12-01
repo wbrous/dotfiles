@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Mobility Print link handler
+Comment=Stores a Mobility Print install link (no background service)
+Exec=sh -c 'exec "$HOME/.local/bin/mpprint-handler" "$1"' sh %u
+Terminal=false
+NoDisplay=true
+MimeType=x-scheme-handler/mobilityprint;

@@ -75,6 +75,7 @@ text/csv=omawrite.desktop
 x-scheme-handler/tern=so.stencil.tern.url.desktop
 x-scheme-handler/t3code=com.t3tools.T3Code.desktop
 x-scheme-handler/mornye=userapp-Mornye-K3T9Y3.desktop
+x-scheme-handler/mobilityprint=mpprint-handler.desktop
 
 [Added Associations]
 x-scheme-handler/http=zen.desktop;

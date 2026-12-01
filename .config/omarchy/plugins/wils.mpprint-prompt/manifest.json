@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "wils.mpprint-prompt",
+  "name": "Mobility Print sign-in",
+  "version": "1.0.0",
+  "author": "wils",
+  "description": "Themed username/password prompt for Mobility Print jobs (summoned by mpprint, answer returned through a result file).",
+  "kinds": ["overlay"],
+  "entryPoints": { "overlay": "PromptFlow.qml" }
+}

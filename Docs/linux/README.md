@@ -13,4 +13,4 @@ Runbooks for Linux desktops and servers: phones/media, networking, power, system
 - [dev-tools.md](dev-tools.md) - Flutter SDK install without sudo, Maven via IntelliJ bundled copy, Gradle on JDK 21 (not 27)
 - [rebrand-java-fork.md](rebrand-java-fork.md) - rebranding a forked Java/Gradle project while keeping the package
 - [doubletake-patched-build.md](doubletake-patched-build.md) - doubletake local build: 250 ms backlog patch, Samsung TV PTP follow-the-receiver fix (ports 319/320, ufw).
-- [mobility-print.md](mobility-print.md) - PaperCut Mobility Print cloud on Linux without the proprietary client: mpprint CUPS backend, protocol notes, argv[0] gotcha
+- [mobility-print.md](mobility-print.md) - Mobility Print cloud without the proprietary client: mpprint, shell sign-in prompt + keyring, CUPS backend, install/restore, protocol, gotchas
