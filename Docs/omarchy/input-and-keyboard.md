@@ -95,3 +95,11 @@ _Migrated from: omarchy-colemak-dh-setup_
 **Cause:** The running fcitx5 rewrites `profile` on exit/reload, putting the engine back.
 
 **Fix:** `pkill -x fcitx5`, edit `profile` (only `keyboard-us`, `DefaultIM=keyboard-us`), then `setsid fcitx5 -d`. Verify `fcitx5-remote -n` = `keyboard-us`. Editing the file while fcitx5 runs does nothing.
+
+## Bar layout label: EN/EN for QWERTY and Colemak-DH
+
+**Symptom:** the bar's keyboard-layout widget shows EN for both `us` and `us(colemak_dh)`.
+
+**Cause:** the built-in widget labels layouts by xkb `brief`, which is `en` for both. Hyprland's `active_keymap` does differ ("English (US)" vs "English (Colemak-DH)").
+
+**Fix:** `omarchy plugin clone omarchy.keyboard-layout` (switches `shell.json` to `wils.keyboard-layout`), then in `~/.config/omarchy/plugins/wils.keyboard-layout/KeyboardLayoutModel.js` `shortLabel()` return `"DH"` when the description matches `/Colemak-DH/`. The shell does not hot-reload the cloned plugin's JS: run `omarchy restart shell`. Only the plugin dir is tracked in dotfiles; `shell.json` is generated.
