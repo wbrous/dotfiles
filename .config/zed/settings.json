@@ -12,12 +12,12 @@
   "agent_servers": {
     "OhMyPi": {
       "default_config_options": {
-        "thinking": "low",
+        "thinking": "medium",
         "model": "anthropic/claude-sonnet-5",
         "mode": "default"
       },
       "type": "custom",
-      "command": "/home/wils/.cache/.bun/bin/omp",
+      "command": "/home/wils/.local/bin/omp",
       "args": [
         "acp"
       ]

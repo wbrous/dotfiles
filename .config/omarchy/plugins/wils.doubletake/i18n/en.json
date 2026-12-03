@@ -21,7 +21,7 @@
   "setting.fps": "Frame rate",
   "setting.bitrate": "Quality",
   "setting.hwaccel": "Encoder",
-  "setting.audio": "AUDIO",
+  "setting.audio": "Audio",
   "opt.resolution.max": "Receiver maximum",
   "opt.resolution.1280x720": "720p",
   "opt.resolution.1920x1080": "1080p",
