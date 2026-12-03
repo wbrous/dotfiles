@@ -79,16 +79,18 @@ _Migrated from: omarchy-add-japanese-kanji-input_
 
 **Cause:** Keys send different characters.
 
-**Fix:** This machine has a small plugin at `~/.config/nvim/lua/<name>/init.lua`, loaded via `require("<name>").setup()` in `~/.config/nvim/lua/config/keymaps.lua`. It bidirectionally swaps vim keymaps: `M.default_pairs = { {"h", <char physical-h sends>}, ... }`.
-- Physical positions: `AC06`=physical-h, `AC07`=physical-j, `AC08`=physical-k, `AC09`=physical-l. Get sent-chars from the validated compiled keymap (`xkbcli compile-keymap` output), not memory.
-- `set_pair(a,b)` is a full symmetric swap; overlap with `{h,j,k,l}` (e.g. Gallium physical-j sends "h") resolves correctly for single-cyclic-permutation layouts — trace the final assignment table before rewriting logic.
-- Renaming the plugin: rename dir, doc comments, `descriptions` table (each letter's own default vim meaning, for `:XHelp`), `XToggle`/`XHelp` commands, augroup, `vim.notify` prefixes, and the `require` in `keymaps.lua`. Then `grep -rin "<oldname>" ~/.config/nvim`.
+**Fix:** the plugin is `~/.config/nvim/lua/colemak_dh/init.lua` (Colemak-DH), loaded via `require("colemak_dh").setup()` in `~/.config/nvim/lua/config/keymaps.lua`. `M.default_keys` is an ordered list of `{typed, vim-action}` pairs forming one permutation of nine letters; `M.validate` throws if it is not (a duplicate or missing letter would make a vim command unreachable).
+- Current map: m/n/e/i = left/down/up/right (physical hjkl); displaced commands: h = mark, k = next match, j = end of word, u = insert, l = undo. Uppercase and the second key after `g` and `<C-w>` follow the same map (`gn` = `gj`, `<C-w>m` = `<C-w>h`). `:ColemakDHHelp` shows it, `:ColemakDHToggle` flips it.
+- Each typed key is cloned from the mapping already on its action key (via `maparg`), so LazyVim's wrapped-line j/k, H/L buffer switching and n/N keep working at the new keys (typed M = prev buffer, I = next buffer). A plain `noremap` swap bypasses all of those.
+- Physical positions: `AC06`=physical-h, `AC07`=physical-j, `AC08`=physical-k, `AC09`=physical-l. Get sent-chars from the compiled keymap (`xkbcli compile-keymap --layout us --variant colemak_dh`), not memory.
+- Test: `nvim -l ~/.config/nvim/tests/colemak_dh_spec.lua` prints `ALL PASS`. Real-config check needs `doautocmd User VeryLazy` in headless mode, since LazyVim loads keymaps on that event.
+- Renaming the plugin: rename dir, doc comments, `descriptions`, the user commands, augroup, `vim.notify` prefixes, the `require` in `keymaps.lua` and the spec. Then `grep -rin "<oldname>" ~/.config/nvim`.
 
 _Migrated from: omarchy-colemak-dh-setup_
 
 ## Removing an fcitx5 engine / swapping the alt layout (current state)
 
-**Current state:** `input.lua` uses `kb_variant = ",colemak_dh"` (stock `us(colemak_dh)`, no custom XKB needed); Mozc removed from fcitx; `wils.gallium-cheatsheet` dropped from `plugins[]` in `~/.config/omarchy/shell.json` (plugins are enabled only if referenced there, or for first-party ones, unless in `disabledPlugins[]`); nvim pairs are h↔m, j↔n, k↔e, l↔i (the plugin dir is still named `gallium`). The Gallium variant remains in `/usr/share/X11/xkb/symbols/us`.
+**Current state:** `input.lua` uses `kb_variant = ",colemak_dh"` (stock `us(colemak_dh)`, no custom XKB needed); Mozc removed from fcitx; `wils.gallium-cheatsheet` dropped from `plugins[]` in `~/.config/omarchy/shell.json` (plugins are enabled only if referenced there, or for first-party ones, unless in `disabledPlugins[]`); nvim uses the `colemak_dh` plugin (see above). The Gallium variant remains in `/usr/share/X11/xkb/symbols/us`.
 
 **Symptom:** Engine deleted from `~/.config/fcitx5/profile` but typing is still hiragana, and `fcitx5-remote -n` says `mozc`.
 
