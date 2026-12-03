@@ -8,4 +8,4 @@ Notes on the Omarchy Hyprland setup: input, themes, plugins, apps, Zen, Cider, w
 - [apps.md](apps.md) - Strata file manager; omp theme sync.
 - [zen-browser.md](zen-browser.md) - Space themes, userChrome install, Omarchy theme-sync hook.
 - [cider.md](cider.md) - Cider theme-sync hook and manual plugin removal.
-- [wallpapers.md](wallpapers.md) - Low-poly pride wallpaper generator; flag-stripe recoloring.
+- [wallpapers.md](wallpapers.md) - Flag-stripe recoloring.
