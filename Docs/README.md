@@ -16,5 +16,4 @@ System-wide knowledge: how this machine is set up and tooling facts that matter 
 - [latex/](latex/README.md) - LaTeX gotchas, study guides and proof packets
 - [ml/](ml/README.md) - generic PyTorch/LM training facts
 - [reverse-engineering/](reverse-engineering/README.md) - web scraping and client-JS obfuscation
-- [imaging/](imaging/README.md) - own lossless/lossy image codec (wic), perceptual metrics, tuning results
 - [misc/](misc/README.md) - one-off reusable facts
