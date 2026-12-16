@@ -38,3 +38,11 @@ _Migrated from: cider-omarchy-theme-sync-hook_
 5. Relaunch; reinstall from marketplace if wanted. (Confirm data dir via `--user-data-dir=` in `pgrep -a Cider`; verified on Arch cider 4.0.9.1.)
 
 _Migrated from: cider-remove-broken-plugin_
+
+## Launcher entry raises the hidden window instead of doing nothing
+
+**Symptom:** Cider is running in the background with no window (closed to tray); launching `cider` again from the app launcher shows nothing.
+
+**Cause:** The packaged `Exec=cider %U` just forwards to the running instance, which does not show a window. The MPRIS `Raise` method does (`CanRaise` is true).
+
+**Fix:** user override `~/.local/share/applications/cider.desktop` (copy of `/usr/share/applications/cider.desktop`, only `Exec=` changed to `/home/wils/.local/bin/cider-open %U`). Script `~/.local/bin/cider-open`: no args and `busctl --user status org.mpris.MediaPlayer2.cider` succeeds -> `dbus-send ... org.mpris.MediaPlayer2.Raise`; otherwise `exec cider "$@"` (so `cider://` URLs still go through). Manual: `dbus-send --print-reply --dest=org.mpris.MediaPlayer2.cider /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Raise`. The override is not updated by package upgrades; re-copy if the upstream desktop file changes.

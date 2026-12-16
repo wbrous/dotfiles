@@ -7,5 +7,5 @@ Notes on the Omarchy Hyprland setup: input, themes, plugins, apps, Zen, Cider, w
 - [plugins.md](plugins.md) - Installing third-party shell plugins safely.
 - [apps.md](apps.md) - Strata file manager; omp theme sync.
 - [zen-browser.md](zen-browser.md) - Space themes, userChrome install, Omarchy theme-sync hook.
-- [cider.md](cider.md) - Cider theme-sync hook and manual plugin removal.
+- [cider.md](cider.md) - Cider theme-sync hook, manual plugin removal, launcher entry that raises the hidden window.
 - [wallpapers.md](wallpapers.md) - Flag-stripe recoloring.

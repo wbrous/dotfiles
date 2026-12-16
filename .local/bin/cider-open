@@ -1,0 +1,7 @@
+#!/bin/sh
+# Contract: no args + Cider already running (owns its MPRIS name) -> ask it to show its window.
+# Otherwise (not running, or URL args to hand over) -> exec cider with the args.
+if [ "$#" -eq 0 ] && busctl --user status org.mpris.MediaPlayer2.cider >/dev/null 2>&1; then
+  exec dbus-send --print-reply --dest=org.mpris.MediaPlayer2.cider /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Raise
+fi
+exec cider "$@"
