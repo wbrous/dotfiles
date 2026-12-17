@@ -42,3 +42,7 @@ providers:
               input:
                 - text
               name: qwen3.8:27b
+    opencode-zen:
+        baseUrl: http://127.0.0.1:8791/zen/v1
+    opencode-go:
+        baseUrl: http://127.0.0.1:8791/inference/go/v1
