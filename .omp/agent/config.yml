@@ -65,9 +65,6 @@ task:
 personality: pragmatic
 retry:
   waitForUsageReset: true
-  fallbackChains:
-    anthropic/*:
-      - opencode-go/muse-ember-1.1:max
 secrets:
   enabled: 'off'
 security:
