@@ -133,3 +133,13 @@ _Migrated from: oh-my-pi-omp2-linux-build_
 **Re-diagnosing when upstream changes the gate:** capture real OpenCode traffic by temp-setting its provider baseURL to a local logging proxy (`provider.opencode.options.baseURL` in opencode.json, `opencode run --standalone`), and real omp traffic by temp-setting models.yml zen baseUrl to the same logger (restore both after). Replay with Bun fetch (curl/python replays give false 429s — transport is part of the gate), varying ONE thing at a time. Error classes: 429 `FreeUsageLimitError` = shape fail (public/anon key); 429 `FreeLimitGoActiveError` = real Go-workspace key without full shape; 403 Workspace access denied = org-id mismatch; 400 = missing org-id. Debug proxy: `ss -ltnp | grep 8791`; `systemctl --user restart opencode-attest` after edits; `journalctl --user -u opencode-attest`.
 
 _Migrated from: opencode-free-tier-attestation_
+
+## Make an omp session run /compact on itself and keep working
+**Symptom:** the user wants `/compact` run and work to continue; an agent cannot type into its own session, and nothing it does after triggering a compaction is guaranteed.
+**Fix:** hand it to a process outside the harness, started as the very last action of the turn:
+`systemd-run --user --collect --setenv=TERN_PANE_SOCKET=$TERN_PANE_SOCKET --setenv=TERN_WINDOW_KEY=$TERN_WINDOW_KEY ~/.local/state/omp-compact/compact-and-continue.sh $TERN_PANE <one-line-prompt-file> <log>`
+- Precondition: omp runs in a Tern pane. `tern send`/`tern capture` go to the pane through its daemon, so they work with the window unfocused or the screen locked (unlike wtype/ydotool).
+- `tern capture` of an omp pane is empty without `--surfaces --scrollback`.
+- "Idle" is `tern wait <pane> --until idle=<ms>`: a running turn animates a spinner.
+- No background jobs or services may be left running, or the pane can look idle while work is pending.
+- Test against a throwaway pane: `tern new session omptest --cwd /tmp/x --keep-open -- omp`, then `tern kill session omptest`.

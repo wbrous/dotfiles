@@ -13,3 +13,9 @@ Dated user corrections for omp topics only. Cite when a request contradicts one.
 **Wrong**: Nothing stopped agents from launching their own browser.
 **Rule**: Browser work goes through the relay in the normal Chromium, parked on `special:scratchpad` when the agent opened it.
 **Scope**: all agents (see APPEND_SYSTEM.md "Browser").
+
+## 2026-12-21 Compaction needs an external driver, tested first
+**Said:** "when you run /compact you will not be able to do anything after that, so you need to launch an external script to do it. maybe test that rq on a separate window to make sure it works first try"
+**Wrong:** planned to type /compact with computer use from inside the session.
+**Rule:** drive self-compaction from a detached script, tested on a throwaway session before relying on it.
+**Scope:** any request to compact and continue. How: sessions-and-config.md.
