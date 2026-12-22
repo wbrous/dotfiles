@@ -7,3 +7,9 @@ Dated user corrections for omp topics only. Cite when a request contradicts one.
 **Wrong**: Rule text implied I could mark entries superseded once the user seemed to confirm.
 **Rule**: On contradiction, cite the entry, stop, ask; supersede only after explicit confirmation.
 **Scope**: all areas (see APPEND_SYSTEM.md "Corrections and Clarifications").
+
+## 2026-12-21 Browser work uses the Chrome extension
+**Said**: Agents always use the Chrome extension, not their own headless browser; if Chromium isn't open, open the normal one and move it to the Hyprland scratchpad.
+**Wrong**: Nothing stopped agents from launching their own browser.
+**Rule**: Browser work goes through the relay in the normal Chromium, parked on `special:scratchpad` when the agent opened it.
+**Scope**: all agents (see APPEND_SYSTEM.md "Browser").

@@ -38,6 +38,18 @@ That is the code's fault. Don't power through or guess; make the next pass easy:
 4. Assert what you are unsure is true.
 5. Write a test for what you are unsure does what you think.
 
+## Browser
+
+All browser work goes through the Chrome extension (browser relay): call `browser.open` without `app`, or with `app: "relay"`. Never use your own headless or throwaway browser: no `app: "auto"`, `omarchy agent browser`, or Playwright/Puppeteer launches.
+
+If Chromium is not running (`pgrep -x chromium`), open the normal one yourself (`chromium`, default profile, so the extension loads) and move its window to the scratchpad:
+
+```sh
+hyprctl dispatch 'hl.dsp.window.move({ window = "address:<addr>", workspace = "special:scratchpad", follow = false })'
+```
+
+Get `<addr>` from `hyprctl clients -j` (class `chromium`). Move only a window you opened; leave the user's where it is.
+
 ## Checkouts
 
 All changes to a project MUST be made in an ovnfs checkout, never directly in the user's folder, which other agents may be using. This holds for any size of change.
