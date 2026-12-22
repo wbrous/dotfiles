@@ -8,4 +8,5 @@ Identity, backends, frontends, containers, and supporting tooling for web work.
 - [prisma.md](prisma.md) - scratch-DB migration generation, migration-history immutability and consent guard
 - [docker-compose.md](docker-compose.md) - compose env-var quoting, single-edge Caddy routing, DooD paths, bind-mount leftovers, .local proxies, private localhost mirrors, Cloudflare wildcard TLS
 - [testing-python.md](testing-python.md) - pytest import-time env pollution, Daytona sandbox REST deployment tests
+- [cloudflare-workers.md](cloudflare-workers.md) - Durable Object SQL limits tests miss, several `wrangler dev` servers
 - [tui-art.md](tui-art.md) - Bun OpenTUI terminal apps, batch procedural SVG characters

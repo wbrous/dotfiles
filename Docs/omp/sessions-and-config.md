@@ -136,10 +136,11 @@ _Migrated from: opencode-free-tier-attestation_
 
 ## Make an omp session run /compact on itself and keep working
 **Symptom:** the user wants `/compact` run and work to continue; an agent cannot type into its own session, and nothing it does after triggering a compaction is guaranteed.
-**Fix:** hand it to a process outside the harness, started as the very last action of the turn:
-`systemd-run --user --collect --setenv=TERN_PANE_SOCKET=$TERN_PANE_SOCKET --setenv=TERN_WINDOW_KEY=$TERN_WINDOW_KEY ~/.local/state/omp-compact/compact-and-continue.sh $TERN_PANE <one-line-prompt-file> <log>`
-- Precondition: omp runs in a Tern pane. `tern send`/`tern capture` go to the pane through its daemon, so they work with the window unfocused or the screen locked (unlike wtype/ydotool).
-- `tern capture` of an omp pane is empty without `--surfaces --scrollback`.
+**Fix:** as the very last tool call of the turn:
+`~/.agents/skills/create-revise-repeat/scripts/launch-compact.sh <one-line-prompt-file>`
+It starts `compact-and-continue.sh` as a transient `systemd --user` unit, which waits for the pane to idle, types `/compact`, types the prompt, and confirms both in the session file (`$PI_SESSION_FILE`). Log: `~/.local/state/omp-compact/omp-compact-<time>.log`; exit 3 = no compaction recorded, 4 = prompt not recorded. `IDLE_MS` and `COMPACT_TIMEOUT` override the waits.
+- Preconditions: omp runs in a Tern pane (`TERN_PANE`), and the machine stays awake. `tern send` reaches the pane through its daemon, so it works with the window unfocused or the screen locked (unlike wtype/ydotool).
+- Confirm from the session `.jsonl` (a `"type":"compaction"` entry), not the screen: screen text is unreliable, and `tern capture` of an omp pane is empty without `--surfaces --scrollback`.
 - "Idle" is `tern wait <pane> --until idle=<ms>`: a running turn animates a spinner.
 - No background jobs or services may be left running, or the pane can look idle while work is pending.
-- Test against a throwaway pane: `tern new session omptest --cwd /tmp/x --keep-open -- omp`, then `tern kill session omptest`.
+- Test against a throwaway pane: `tern new session crrtest --cwd /tmp/x --keep-open -- omp`, send it one message, run the launcher with that pane's `TERN_PANE` and `PI_SESSION_FILE`, then `tern kill session crrtest`.
