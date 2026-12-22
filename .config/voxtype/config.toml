@@ -44,7 +44,7 @@ pause_media = true
 # .en models are English-only but faster and more accurate for English
 # large-v3-turbo is faster than large-v3 with minimal accuracy loss (recommended for GPU)
 # Or provide absolute path to a custom .bin model file
-model = "small.en"
+model = "large-v3-turbo"
 
 # Language for transcription
 # Use "en" for English, "auto" for auto-detection
@@ -92,6 +92,21 @@ on_transcription = false
 
 [meeting]
 enabled = true
+
+[meeting.summary]
+backend = "omarchy"
+
+[meeting.diarization]
+backend = "ml"
+
+[text]
+spoken_punctuation = true
+collapse_restarts = true
+repair_sentence_breaks = true
+format_numbers = true
+
+[status]
+icon_theme = "nerd-font"
 
 # [text]
 # Text processing options (word replacements, spoken punctuation)
