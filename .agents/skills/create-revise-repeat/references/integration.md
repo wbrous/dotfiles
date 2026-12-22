@@ -3,7 +3,7 @@
 Every PR was green alone. The combination is new code nobody has run.
 
 ```sh
-cd <repo> && git fetch -q && ovnfs new --name integrate --rev origin/<base>
+cd <repo> && git fetch -q; open the integration checkout per the global checkout rules (name `integrate`, rev `origin/<base>`)
 cd <printed path>
 export BASE=<base> CHECK='<typecheck> && <tests> && <build>'   # UNSIGNED=1 only if the user chose it
 . ~/.agents/skills/create-revise-repeat/scripts/integrate.sh

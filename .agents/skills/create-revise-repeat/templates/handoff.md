@@ -11,7 +11,7 @@
 <items; batches; dependencies>
 
 ## Agent contract that worked
-<agent tier; branch, commit, push, PR, apply/rm commands; code, test and UI rules; ports>
+<agent tier; global rules pointer; per-run branch/commit/push/PR choices; ports>
 
 ## How to review, verify and merge here
 <check commands; seed script and login; harness configuration; merge helper settings; known traps>

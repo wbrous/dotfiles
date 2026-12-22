@@ -4,7 +4,7 @@ Goal: every pixel that changed changed on purpose, and every new pixel matches t
 
 ## Recipe
 
-1. `ovnfs` checkouts `ui-main` (base) and `ui-<item>` (branch); build all of them.
+1. Checkouts per the global checkout rules: `ui-main` (base) and `ui-<item>` (branch); build all of them.
 2. Seed **once** with the base build into one state directory, with long names and titles, wide content
    and every object state. If a branch changes what seeding needs, fix the seed script.
 3. Sign in **in the browser** against the seeded server so the session is stored in that state, stop it,

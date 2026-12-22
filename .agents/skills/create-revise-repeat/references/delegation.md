@@ -2,6 +2,8 @@
 
 One `task` call per batch. `context` holds the contract shared by all agents; each `task` holds only
 its target and numbered plan. Agents start blank: what you do not write, they do not know.
+Agents also load the global rules in `~/.omp/agent/APPEND_SYSTEM.md`, so the contract below fills
+only per-run choices and loop-specific additions. Do not copy global rules into it.
 
 ## Shared contract (fill in the <...>)
 
@@ -13,19 +15,19 @@ The user is <away/present> and demands <their words>.
 # Workflow (contract)
 1. Read your item. Implement <required sections> only, not <optional sections>. Follow the numbered
    plan; if a step is wrong, say why and do the right thing, never silently drop it.
-2. `cd <repo> && git fetch -q && ovnfs new --name <item> --rev origin/<base>`; work only there.
-3. Branch `<prefix>/<item>-slug`. One commit: <signed | `git -c commit.gpgsign=false commit`>.
-   Push: <command>. Never push to <protected branches>. Never change git config.
+2. `cd <repo> && git fetch -q`; work in your own checkout per the global checkout rules.
+3. Branch, commit and push per the global git rules and these intake answers:
+   commit <signed | unsigned command>, push <command>, protected branches <...>.
 4. `gh pr create --base <base>` with "Closes #N". Do NOT merge.
-5. From <repo>: `ovnfs apply <item> --branch <branch>`, then `ovnfs rm <item>`.
+5. Deliver and clean up your checkout per the global checkout rules, using branch `<branch>`.
 6. Report: PR URL, commit, each plan step done/not done, every check with its result, what you did
    NOT check, anything left open.
 
 # Code rules
-Reuse existing patterns. Doc comments state contracts. No empty catch, `any`, ignore-comments, weakened
-tests or stubs. Every test has a comment naming the bug it catches. Everything user-supplied is bounded
-in size and count; permission is checked server-side; private data reveals nothing; no pattern that can
-backtrack super-linearly. Keep hunks small: other PRs touch <shared files>.
+Follow the global code and test rules in APPEND_SYSTEM.md.
+Loop additions: everything user-supplied is bounded in size and count; permission is checked
+server-side; private data reveals nothing; no pattern that can backtrack super-linearly.
+Keep hunks small: other PRs touch <shared files>.
 
 # Checks (after your last edit)
 <exact commands>
@@ -33,12 +35,11 @@ backtrack super-linearly. Keep hunks small: other PRs touch <shared files>.
 # UI verification
 Unchanged pages must not move by a pixel. New controls match existing height, radius, font, spacing.
 Check 1280px and 390px, dark and light, no horizontal overflow, no console errors, long names wrap.
-Browser only via `browser.open` with `app: "relay"`; own tab name; close it. Server: named service
+Browser per the global browser rule; own tab name; close it. Server: named service
 <command with this item's own ip/port/state dir>; seed with <command>. Stop it and delete state after.
 ```
 
-Say `app: "relay"` explicitly: subagents otherwise start their own browser. Give each agent its own
-address, ports and state directory, or they kill each other's servers.
+Give each agent its own address, ports and state directory, or they kill each other's servers.
 
 ## A good per-item plan
 

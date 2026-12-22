@@ -3,6 +3,9 @@
 An unattended run stalls on any question, so ask once, early, with `ask`, and preselect the
 recommendation (unanswered forms take it).
 
+Intake records this run's choices within the global rules (`~/.omp/agent/APPEND_SYSTEM.md` on
+git and checkouts, `~/Docs/git/push-signing.md` on signing); it does not override them.
+
 | Question | Recommended default |
 |---|---|
 | Which work items, in what order, how far ("all Medium issues")? | a ranked list you show them |

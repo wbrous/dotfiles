@@ -1,16 +1,12 @@
 # Testing
 
-## What a test is for
-
-Above every test: `// If this fails: <the bug it has found>`. No answer, delete it. Test contracts with
-real inputs and outputs; mock only when nothing else works; one property per test; restore env, clock
-and filesystem. Cover boundaries (zero, negative, empty, whitespace, max, max+1), round-trips of every
-encode/decode pair, and closed sets exhaustively so adding a member breaks the test.
+Test rules are global in `~/.omp/agent/APPEND_SYSTEM.md` (Tests section). This file does not
+restate them; it adds only the layers and timing this loop needs.
 
 ## Layers, cheapest first
 
-1. Pure functions, validators, parsers: most bugs, fastest. Add timing bounds for anything that parses
-   user input.
+1. Pure functions, validators, parsers first per the global order, with timing bounds for
+   anything that parses user input.
 2. Modules against an **in-memory double that enforces the real platform's limits**. A lenient double
    is how a query that fails in production passes every test.
 3. The running server with real clients (`git`, `git-lfs`, `npm`, `curl`): end-to-end scripts. Run them

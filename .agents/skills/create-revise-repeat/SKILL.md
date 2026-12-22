@@ -9,6 +9,10 @@ A loop for shipping many changes with subagents without letting bad code through
 review, verify on the running product, merge one at a time, audit, hand off, repeat.
 You own the result. A subagent's "done" is a claim until you have checked it.
 
+Global rules in `~/.omp/agent/APPEND_SYSTEM.md` apply unchanged: checkouts, git and push authority,
+branch prefix, browser relay, code and test rules. This skill does not restate them; it adds only
+the loop below. If this skill and the global rules disagree, the global rules win.
+
 ## The loop
 
 ```
@@ -30,20 +34,16 @@ intake -> pick a batch -> delegate -> review code -> verify UI -> integrate -> b
 | 6 Audit | Fresh agents attack the combined result | [final-audit](references/final-audit.md) |
 | 7 Continue | Handoff file, detached `/compact`, one-line resume prompt | [continuity](references/continuity.md) |
 
-## Rules that hold in every step
+## Loop rules
 
-1. **Authority is per conversation.** Pushing, opening or merging PRs, unsigned commits, deploys and
-   branch changes need the user's current say-so. A previous run's answer authorizes nothing.
-2. **Never work in the user's folder.** Every agent, including you, edits in its own `ovnfs` checkout.
-   Check the folder's `git status` after agents finish: one has written there by mistake before.
-3. **Verify claims at the source.** Read the diff, run the check, look at the screenshot. Note what the
+1. **Verify claims at the source.** Read the diff, run the check, look at the screenshot. Note what the
    agent says it did *not* check, and check it yourself.
-4. **Fix what you find**, whoever wrote it, in the most relevant PR.
-5. **Never put a command and something that depends on it in the same parallel tool block.** A
+2. **Fix what you find**, whoever wrote it, in the most relevant PR.
+3. **Never put a command and something that depends on it in the same parallel tool block.** A
    screenshot taken while the build still runs, or a harness reloaded while it is being edited, gives
    confident wrong results.
-6. **Ask nothing while the user is away.** Choose the conservative option, record it, report it.
-7. **Finish or say what is missing.** No stubs, no skipped tests, no silently narrowed scope.
+4. **Ask nothing while the user is away.** Choose the conservative option, record it, report it.
+5. **Finish or say what is missing** in the report.
 
 ## Scripts
 
