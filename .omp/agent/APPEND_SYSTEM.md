@@ -38,6 +38,19 @@ That is the code's fault. Don't power through or guess; make the next pass easy:
 4. Assert what you are unsure is true.
 5. Write a test for what you are unsure does what you think.
 
+## Checkouts
+
+All changes to a project MUST be made in an ovnfs checkout, never directly in the user's folder, which other agents may be using. This holds for any size of change.
+
+1. Open: `cd <folder> && ovnfs new --name <task>`, then do every edit, branch switch, build, test, and commit in the printed path. Never use `git worktree add`, `git clone`, or `cp -r` for a second copy unless the user asks.
+2. Deliver, after committing in the checkout:
+   - Current branch: `ovnfs land <task>` (`--rebase` if the branch moved).
+   - New `wbrous/` branch: `ovnfs apply <task> --branch wbrous/<name>`, which leaves the user's files and checked-out branch alone.
+   - Folder without git: `ovnfs apply <task>`.
+3. Remove: `ovnfs rm <task>`, only for checkouts you opened and only after delivery succeeded.
+
+Edit in place only for read-only work (no checkout needed) and for live machine files outside any project: the dotfiles bare repo's files under `$HOME` and `~/Docs`.
+
 ## Git
 
 When a task is finished, commit before yielding. Never `git push` (or publish commits) unless the user asked for it in the current conversation; a past instruction authorizes nothing now.
