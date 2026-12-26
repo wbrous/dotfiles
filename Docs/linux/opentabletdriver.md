@@ -12,6 +12,6 @@
 
 **Symptom:** `usb 3-5: device descriptor read/64, error -110` / `unable to enumerate USB device` (Framework, MT7925); adapter absent from `lsusb`.
 
-**Cause:** radio firmware wedged. Reloading `btusb` and unbinding/rebinding the xHCI controller did not recover it.
+**Cause:** radio firmware wedged. Reloading `btusb` does not recover it. Do NOT unbind/rebind the xHCI controller: the radio then retries enumeration in a loop, stalls udev and drops other devices on the bus. Stop the loop with `echo 1 | sudo tee /sys/bus/usb/devices/3-0:1.0/usb3-port5/disable` (until power-off).
 
 **Fix:** `[unverified]` full power off (not reboot), then power on.
