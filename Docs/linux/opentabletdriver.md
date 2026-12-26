@@ -19,3 +19,9 @@
 ## Pair CTL-6100WL over Bluetooth
 
 Unplug USB, hold the center button until the LED blinks, pair `Wacom Intuos PBM` (`bluetoothctl`: `scan on`, `pair`, `trust`, `connect`). OTD then uses `IntuosV2BluetoothReportParser`.
+
+## No pen pressure in apps (any connection)
+
+**Cause:** `Absolute Mode` creates a virtual mouse-like device without `ABS_PRESSURE`.
+
+**Fix:** `otd setoutputmode "Wacom CTL-6100WL" OpenTabletDriver.Desktop.Output.LinuxArtistMode && otd save-defaults` (creates `OpenTabletDriver Virtual Artist Tablet`).
