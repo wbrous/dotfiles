@@ -1,0 +1,17 @@
+# OpenTabletDriver
+
+## Wacom CTL-6100WL over Bluetooth is not detected (OTD 0.6.8.1)
+
+**Symptom:** tablet works over USB (`056a:03c7`), not over Bluetooth (`056a:03c8`).
+
+**Cause:** the BT report parser and enumeration of hidraw devices without a USB parent are unmerged: OpenTabletDriver PR 4672 and HIDSharpCore PR 31.
+
+**Fix:** patched package in `~/.local/src/otd-bt/pkg` (local git repo): `makepkg -f && sudo pacman -U opentabletdriver-0.6.8.1-1.1-*.pkg.tar.zst`, then `systemctl --user restart opentabletdriver`. A newer repo `opentabletdriver` overwrites it on system update; check PR 4672 is in that release, else rebase the patches. The center (power) button is deliberately unbound over BT.
+
+## MT7925 Bluetooth gone: "No default controller available"
+
+**Symptom:** `usb 3-5: device descriptor read/64, error -110` / `unable to enumerate USB device` (Framework, MT7925); adapter absent from `lsusb`.
+
+**Cause:** radio firmware wedged. Reloading `btusb` and unbinding/rebinding the xHCI controller did not recover it.
+
+**Fix:** `[unverified]` full power off (not reboot), then power on.
