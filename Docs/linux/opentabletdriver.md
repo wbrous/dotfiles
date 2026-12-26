@@ -14,4 +14,8 @@
 
 **Cause:** radio firmware wedged. Reloading `btusb` does not recover it. Do NOT unbind/rebind the xHCI controller: the radio then retries enumeration in a loop, stalls udev and drops other devices on the bus. Stop the loop with `echo 1 | sudo tee /sys/bus/usb/devices/3-0:1.0/usb3-port5/disable` (until power-off).
 
-**Fix:** `[unverified]` full power off (not reboot), then power on.
+**Fix:** full power off (not reboot), then power on; verified 2026-12-26.
+
+## Pair CTL-6100WL over Bluetooth
+
+Unplug USB, hold the center button until the LED blinks, pair `Wacom Intuos PBM` (`bluetoothctl`: `scan on`, `pair`, `trust`, `connect`). OTD then uses `IntuosV2BluetoothReportParser`.
