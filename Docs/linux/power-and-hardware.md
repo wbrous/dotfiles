@@ -25,3 +25,9 @@ Short-lived busy processes (e.g. many 100%-for-<1s `gh` invocations) indicate so
 **Pitfalls:** Do NOT `grep -r` over `~/.config/omarchy` — theme `.git` pack files dump binary garbage; restrict to `*.lua`, `*.conf`, `bin/`. A process (e.g. omp itself) at ~60% CPU also contributes, but performance mode amplifies it.
 
 _Migrated from: linux-idle-cpu-hot-high-power-diagnosis_
+
+## Bluetooth icon missing from the Omarchy bar (MT7925, Framework)
+
+**Symptom:** `omarchy.bluetooth` is in the bar layout but invisible; `bluetoothctl show` says `No default controller available`; kernel log: `hci0: Execution of wmt command timed out`, `Failed to send wmt func ctrl (-110)`, then `usb 3-5: device descriptor read/64, error -110`.
+**Cause:** the widget hides itself when there is no adapter (`/usr/share/omarchy/shell/plugins/panels/bluetooth/Panel.qml`, `visible: panelAvailable`). The adapter's USB device is wedged. First seen 2026-12-26 on the first boot after `linux-firmware-mediatek` 20261124 -> 20261224 (BT firmware build 20261126) and linux-omarchy 7.3.10; firmware as cause is unconfirmed.
+**Fix:** reloading `btusb`/`btmtk` did not help. Try a full power off (not reboot). If it recurs, roll back: `sudo pacman -U /var/cache/pacman/pkg/linux-firmware-mediatek-20261124-1-any.pkg.tar.zst`.
