@@ -2,6 +2,12 @@
 
 How to start GUI apps on Omarchy/Hyprland (Lua config) without stealing focus, plus the launch-or-focus pattern and the driving-mode launcher contract.
 
+## Launch from an agent shell
+
+**Symptom:** an app started with `setsid <app> &` from an agent's shell lags.
+
+**Fix:** `hyprctl dispatch 'hl.dsp.exec_cmd("uwsm-app -- chromium")'`, then poll `hyprctl clients -j` for the window.
+
 ## Launch in background without stealing focus
 
 **Symptom:** apps started at login or relaunched by a script take focus and pull the view to their workspace. `workspace = "9"` window rules only decide WHERE the window goes, not whether it grabs focus.
