@@ -11,6 +11,8 @@ behind it. Change the procedure there and record the reason here.
 - [ui-review.md](ui-review.md) - baseline-against-branch screenshot review and its false results
 - [merging.md](merging.md) - integrating many parallel PRs, squash merges, renaming branches under open PRs
 
+- [clarifications.md](clarifications.md) - dated user corrections on working with the user; read before live testing together
+
 Related: [omp/sessions-and-config.md](../omp/sessions-and-config.md) (self-compaction),
 [git/push-signing.md](../git/push-signing.md) (signing that blocks unattended commits),
 [web-stack/cloudflare-workers.md](../web-stack/cloudflare-workers.md) (platform limits, local servers).
